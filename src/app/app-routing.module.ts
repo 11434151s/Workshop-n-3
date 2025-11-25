@@ -1,10 +1,15 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-const routes: Routes = [];
+import { ListSuggestionComponent } from './list-suggestion/list-suggestion.component';
+
+const routes: Routes = [
+  { path: '', component: ListSuggestionComponent },
+  { path: 'suggestions', component: ListSuggestionComponent },
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

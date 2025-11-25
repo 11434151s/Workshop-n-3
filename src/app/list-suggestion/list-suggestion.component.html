@@ -1,0 +1,70 @@
+<h2 class="text-center mt-4">Liste des Suggestions ({{ filteredSuggestions.length }})</h2>
+
+<div class="search-container">
+  <input
+    [(ngModel)]="searchTitle"
+    type="text"
+    class="search-bar"
+    placeholder="Rechercher une suggestion"
+  >
+</div>
+
+<p *ngIf="filteredSuggestions.length === 0" class="text-center text-muted">
+  Aucune suggestion trouvée.
+</p>
+
+<div *ngFor="let s of filteredSuggestions" class="card shadow-sm mb-4 p-3">
+
+  <div class="d-flex justify-content-between">
+    <div>
+      <h3 class="card-title">{{ s.title }}</h3>
+
+      <p class="category">{{ s.category }} • {{ s.date | date:'dd MMM yyyy' }}</p>
+
+      <p class="card-text">{{ s.description }}</p>
+      <span
+        class="badge"
+        [ngClass]="{
+          'bg-success': s.status === 'acceptee',
+          'bg-danger': s.status === 'refusee',
+          'bg-warning text-dark': s.status === 'en_attente'
+        }"
+      >
+        {{ s.status | uppercase }}
+      </span>
+    </div>
+
+    <div class="dropdown">
+      <button class="btn btn-light border dropdown-toggle" data-bs-toggle="dropdown">
+        Options
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" (click)="likeSuggestion(s)">Like</a></li>
+        <li><a class="dropdown-item" (click)="addToFavorites(s)">Ajouter aux favoris</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div *ngIf="s.status !== 'refusee'" class="mt-3">
+    <button class="btn btn-primary me-2" (click)="likeSuggestion(s)">
+      👍 Like {{ s.likes }}
+    </button>
+
+    <button class="btn btn-outline-dark" (click)="addToFavorites(s)">
+      ⭐ Ajouter aux favoris
+    </button>
+  </div>
+
+  <p *ngIf="s.status === 'refusee'" class="text-danger mt-3 fw-bold">
+    REFUSÉE
+  </p>
+
+</div>
+
+<hr>
+
+<h2 class="text-center">Suggestions Favorites ({{ favorites.length }})</h2>
+
+<div *ngFor="let f of favorites" class="card p-3 mb-2 shadow-sm">
+  ⭐ {{ f.title }} – {{ f.category }}
+</div>

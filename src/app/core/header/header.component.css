@@ -1,0 +1,32 @@
+.custom-nav {
+  background-color: #1c3d5a; 
+  height: 65px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  color: white !important;
+}
+
+.nav-link {
+  color: #dce2e8 !important;
+  margin: 0 10px;
+  font-size: 1.1rem;
+  transition: 0.2s;
+}
+
+.nav-link:hover {
+  color: white !important;
+}
+
+
+.active-menu {
+  background-color: #0047b3;
+  padding: 6px 18px;
+  border-radius: 8px;
+  color: white !important;
+  font-weight: 500;
+}

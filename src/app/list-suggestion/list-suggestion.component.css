@@ -1,0 +1,25 @@
+
+.search-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.search-bar {
+  width: 100%; 
+  padding: 12px 18px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #f8f9fa;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #34568b;
+  box-shadow: 0 0 5px rgba(52, 86, 139, 0.4);
+  background-color: white;
+}
